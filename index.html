@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DigitalDuo BIZ 2569</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #020617; color: #f8fafc; margin: 0; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.3s ease; }
+        .tab-btn { flex: 1; padding: 12px 2px; font-size: 8.5px; font-weight: 800; text-transform: uppercase; color: #64748b; transition: 0.3s; cursor: pointer; border: none; background: transparent; }
+        .tab-btn.active { background: #3b82f6 !important; color: white !important; border-radius: 10px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .input-pro { background: rgba(7, 10, 20, 0.95); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px; padding: 16px; color: white; width: 100%; text-align: center; font-size: 20px; font-weight: 900; outline: none; transition: 0.3s; }
+        .input-pro:focus { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+        .hidden { display: none !important; }
+        .live-dot { width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; box-shadow: 0 0 10px #3b82f6; }
+        ::-webkit-scrollbar { display: none; }
+        .verdict-box { min-height: 130px; transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.6; }
+        /* S25 Standard (6.1") Display Fix - Prevent Edge Cropping */
+        .control-input { width: 100%; background: transparent; color: white; font-weight: 900; font-size: clamp(14px, 4.5vw, 18px); outline: none; border-bottom: 2px solid rgba(255,255,255,0.08); text-align: center; padding: 6px 0; font-style: italic; box-sizing: border-box; }
+        .control-input:focus { border-bottom-color: #3b82f6; background: rgba(255,255,255,0.03); }
+        .card-inner { padding: 1rem 0.4rem; overflow: hidden; position: relative; }
+        /* Professional Functional Link Buttons */
+        .btn-link-hub { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); color: #60a5fa; font-size: 9px; font-weight: 800; padding: 10px 2px; border-radius: 10px; text-transform: uppercase; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+        .btn-link-hub:active { background: #3b82f6; color: white; transform: scale(0.95); }
+        #res-gold-display { font-size: clamp(22px, 8vw, 36px); white-space: nowrap; font-weight: 900; letter-spacing: -0.05em; }
+    </style>
+</head>
+<body class="selection:bg-blue-500/30">
+
+    <div class="min-h-screen max-w-md mx-auto px-6 pb-32"> <!-- Wide px for S25 6.1" safety -->
+        <!-- Header -->
+        <header class="py-10 flex justify-between items-start border-b border-white/5 mb-8">
+            <div>
+                <h1 class="text-3xl font-black italic tracking-tighter uppercase leading-none text-white">DIGITALDUO <span class="text-blue-500 font-bold uppercase">BIZ</span></h1>
+                <p class="text-[10px] font-bold text-slate-500 tracking-[0.3em] uppercase mt-1 italic">Strategic Intelligence Hub 2569</p>
+            </div>
+            <div class="text-right">
+                <div class="flex items-center gap-1.5 justify-end">
+                    <div class="live-dot"></div>
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">OFFLINE CORE</span>
+                </div>
+                <p class="text-[10px] font-bold text-blue-400 mt-1 italic font-black">Verified Master v106</p>
+            </div>
+        </header>
+
+        <!-- 🔗 Live Market Reference Hub -->
+        <section class="mb-8">
+            <div class="glass p-5 rounded-[2rem] border-b-2 border-blue-500/30 shadow-2xl">
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4 text-center italic">Verify Live Market Prices</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <a href="https://www.google.com/search?q=usd+thb" target="_blank" rel="noopener noreferrer" class="btn-link-hub">USD</a>
+                    <a href="https://www.google.com/search?q=eur+thb" target="_blank" rel="noopener noreferrer" class="btn-link-hub">EUR</a>
+                    <a href="https://www.google.com/search?q=100+jpy+thb" target="_blank" rel="noopener noreferrer" class="btn-link-hub">JPY</a>
+                    <a href="https://www.google.com/search?q=cny+thb" target="_blank" rel="noopener noreferrer" class="btn-link-hub">CNY</a>
+                    <a href="https://www.google.com/search?q=gold+spot+price+usd" target="_blank" rel="noopener noreferrer" class="btn-link-hub">SPOT</a>
+                    <a href="https://www.goldtraders.or.th/" target="_blank" rel="noopener noreferrer" class="btn-link-hub !text-yellow-500 border-yellow-500/30">TH GOLD</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📊 Global Inputs Dashboard - Optimized for S25 6.1" Edge -->
+        <section class="mb-10">
+            <div class="flex justify-between items-center mb-5 px-1">
+                <h2 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest italic font-semibold">Strategic Input Controls</h2>
+                <span class="text-[8px] text-blue-500 font-bold uppercase underline underline-offset-4 italic">พิมพ์เพื่อวิเคราะห์ Macro</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2"> <!-- Tighter gap for small screen -->
+                <div class="glass card-inner rounded-[1.8rem] border-t-2 border-blue-500/30 shadow-xl">
+                    <p class="text-[8px] text-slate-500 font-black uppercase mb-1 text-center italic">USD / THB</p>
+                    <input type="number" id="inp-usd" value="31.17" step="0.01" oninput="masterSync()" class="control-input">
+                    <p class="text-[7px] text-blue-400 font-black uppercase mt-2 text-center italic tracking-tighter">US Core Currency</p>
+                </div>
+                <div class="glass card-inner rounded-[1.8rem] border-t-2 border-indigo-500/30 shadow-xl">
+                    <p class="text-[8px] text-slate-500 font-black uppercase mb-1 text-center italic">EUR / THB</p>
+                    <input type="number" id="inp-eur" value="36.68" step="0.01" oninput="masterSync()" class="control-input">
+                    <p class="text-[7px] text-indigo-400 font-black uppercase mt-2 text-center italic tracking-tighter">EU Index</p>
+                </div>
+                <div class="glass card-inner rounded-[1.8rem] border-t-2 border-green-500/30 shadow-xl">
+                    <p class="text-[8px] text-slate-400 font-black uppercase mb-1 text-center italic text-center">100 JPY / THB</p>
+                    <input type="number" id="inp-jpy" value="20.23" step="0.01" oninput="masterSync()" class="control-input">
+                    <p class="text-[7px] text-green-500 font-black uppercase mt-1 text-center italic tracking-tighter">JPN Trading base</p>
+                </div>
+                <div class="glass card-inner rounded-[1.8rem] border-t-2 border-red-500/30 shadow-xl text-right">
+                    <p class="text-[8px] text-slate-500 font-black uppercase mb-1 text-center italic">CNY / THB</p>
+                    <input type="number" id="inp-cny" value="4.51" step="0.01" oninput="masterSync()" class="control-input">
+                    <p class="text-[7px] text-red-400 font-black uppercase mt-1 text-center italic tracking-tighter">CHN Import Cost</p>
+                </div>
+                <div class="glass p-8 rounded-[2.5rem] col-span-2 text-center border-t-2 border-yellow-500/20 shadow-2xl overflow-hidden relative">
+                    <p class="text-[10px] text-yellow-500 font-black mb-2 uppercase tracking-widest italic">Gold Spot Target ($)</p>
+                    <input type="number" id="inp-gold" value="4999" step="1" oninput="masterSync()" class="w-full bg-transparent text-5xl font-black text-white outline-none text-center italic tracking-tighter py-2 leading-none border-b border-white/10">
+                </div>
+            </div>
+        </section>
+
+        <!-- 🧠 Expert Strategic Insights (Responsive Logic) -->
+        <section class="space-y-4 mb-16">
+            <h2 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest italic font-semibold border-l-2 border-blue-600 pl-2">Strategic Analysis</h2>
+            <div class="space-y-5">
+                <div class="glass p-8 rounded-[2.5rem] border-l-4 border-blue-600 shadow-xl relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-5 pb-3 border-b border-white/5">
+                        <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center text-[15px] font-black italic text-white">D</div>
+                        <span class="text-[13px] font-black text-blue-400 uppercase tracking-tighter italic">Diji: FX & Macro Specialist (ครับ)</span>
+                    </div>
+                    <div id="verdict-diji" class="text-[14.5px] text-slate-200 leading-relaxed italic font-medium verdict-box">--</div>
+                </div>
+                <div class="glass p-8 rounded-[2.5rem] border-l-4 border-pink-600 shadow-xl relative overflow-hidden text-right">
+                    <div class="flex items-center gap-3 mb-5 pb-3 border-b border-white/5 text-right flex-row-reverse">
+                        <div class="w-10 h-10 bg-pink-600 rounded-2xl flex items-center justify-center text-[15px] font-black italic text-white">T</div>
+                        <span class="text-[13px] font-black text-pink-400 uppercase tracking-tighter italic mr-2">Tube: Asset & Wealth Advisor (ค่ะ)</span>
+                    </div>
+                    <div id="verdict-tube" class="text-[14.5px] text-slate-200 leading-relaxed italic font-medium verdict-box text-right">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toolkit Suite -->
+        <section class="mb-12">
+            <div class="glass p-2 rounded-[2rem] flex gap-1 mb-6 border border-white/5 shadow-inner overflow-x-auto no-scrollbar">
+                <button onclick="handleTabSwitch('Gold')" id="btn-Gold" class="tab-btn active min-w-[75px]">Gold Conv</button>
+                <button onclick="handleTabSwitch('Tax')" id="btn-Tax" class="tab-btn min-w-[75px]">Tax Plan</button>
+                <button onclick="handleTabSwitch('ROI')" id="btn-ROI" class="tab-btn min-w-[75px]">Gadget ROI</button>
+                <button onclick="handleTabSwitch('Wealth')" id="btn-Wealth" class="tab-btn min-w-[75px]">Wealth</button>
+                <button onclick="handleTabSwitch('Loan')" id="btn-Loan" class="tab-btn min-w-[75px]">Loan</button>
+            </div>
+
+            <div class="glass p-9 rounded-[3.5rem] shadow-2xl min-h-[550px] border border-white/5 flex flex-col justify-center relative overflow-hidden text-center">
+                
+                <div id="tab-Gold" class="space-y-8 animate-in fade-in">
+                    <p class="text-[13px] font-black text-yellow-500 uppercase italic underline underline-offset-4 decoration-yellow-600">Thai Gold Custom Converter</p>
+                    <div class="bg-gradient-to-br from-yellow-500/20 to-yellow-600/5 border border-yellow-500/20 p-10 rounded-[3.5rem] shadow-inner relative overflow-hidden">
+                        <p class="text-[11px] text-yellow-500 font-bold uppercase mb-3 italic">ราคาไทย 1 บาท (96.5%)</p>
+                        <p id="res-gold-display" class="text-white italic tracking-tighter py-2 leading-none font-black font-black">฿73,707</p>
+                    </div>
+                </div>
+
+                <div id="tab-Tax" class="hidden space-y-6">
+                    <p class="text-[11px] font-black text-blue-500 uppercase italic">Personal Tax Planning 2569</p>
+                    <div class="space-y-4 text-left">
+                        <div><p class="text-[9px] text-slate-500 uppercase mb-2 pl-2 italic">รายได้ต่อปีรวม (บาท)</p><input type="number" id="tax-inc" value="1200000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg text-blue-400"></div>
+                        <div><p class="text-[9px] text-slate-500 uppercase mb-2 pl-2 italic">ค่าลดหย่อนรวม (บาท)</p><input type="number" id="tax-ded" value="160000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg"></div>
+                    </div>
+                    <div class="bg-blue-600/10 p-7 rounded-[2.5rem] border border-blue-500/20 mt-4 text-center">
+                        <p class="text-[10px] text-blue-400 uppercase italic mb-1">ภาษีสุทธิที่ต้องชำระรายปี</p>
+                        <p id="tax-res" class="text-3xl font-black text-white italic tracking-tighter">฿0</p>
+                    </div>
+                </div>
+
+                <div id="tab-ROI" class="hidden space-y-6">
+                    <p class="text-[11px] font-black text-green-500 uppercase italic">Gadget Break-even Analysis</p>
+                    <div class="space-y-4 text-left">
+                        <div><p class="text-[9px] text-slate-500 uppercase mb-2 pl-2 italic">ราคาต้นทุน (Mac / S25)</p><input type="number" id="roi-price" value="100000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg text-green-400"></div>
+                        <div><p class="text-[9px] text-slate-500 uppercase mb-2 pl-2 italic">กำไรสุทธิต่อ 1 ชิ้นงาน</p><input type="number" id="roi-income" value="5000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg"></div>
+                    </div>
+                    <div class="bg-green-600/10 p-8 rounded-[3rem] border border-green-500/20 mt-4 text-center">
+                        <p class="text-[10px] text-green-400 uppercase italic mb-1">จำนวนงานเพื่อคืนทุน</p>
+                        <p id="roi-res" class="text-6xl font-black text-white italic tracking-tighter">0</p>
+                        <p class="text-[9px] text-slate-500 mt-2 font-bold uppercase tracking-widest opacity-50">Work Units Target</p>
+                    </div>
+                </div>
+
+                <div id="tab-Wealth" class="hidden space-y-6">
+                    <p class="text-[11px] font-black text-orange-500 uppercase italic">Saving accumulation Plan</p>
+                    <div class="space-y-3 text-left">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2">เงินออมต่อเดือน (บาท)</p>
+                        <input type="number" id="wealth-pmt" value="10000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg text-orange-400">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2">ผลตอบแทน (%) / ปี</p>
+                        <input type="number" id="wealth-rate" value="7" oninput="masterSync()" class="input-pro italic !p-4 !text-lg">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2 italic font-bold text-orange-500">จำนวนงวดที่ออม (เดือน)</p>
+                        <input type="number" id="wealth-n" value="120" oninput="masterSync()" class="input-pro italic !p-4 !text-lg">
+                    </div>
+                    <div class="bg-orange-600/10 p-6 rounded-[2.5rem] border border-orange-500/20 mt-4 text-center">
+                        <p class="text-[10px] text-orange-400 uppercase italic">มูลค่าเงินรวมในอนาคต</p>
+                        <p id="wealth-res" class="text-3xl font-black text-white italic tracking-tighter">฿0</p>
+                    </div>
+                </div>
+
+                <div id="tab-Loan" class="hidden space-y-6">
+                    <p class="text-[11px] font-black text-pink-500 uppercase italic">Loan installment Analysis</p>
+                    <div class="space-y-3 text-left">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2">วงเงินขอสินเชื่อ</p>
+                        <input type="number" id="loan-p" value="1000000" oninput="masterSync()" class="input-pro italic !p-4 !text-lg text-pink-400">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2">ดอกเบี้ย (%) / ปี</p>
+                        <input type="number" id="loan-rate" value="3.5" oninput="masterSync()" class="input-pro italic !p-4 !text-lg">
+                        <p class="text-[9px] text-slate-500 uppercase pl-2">จำนวนงวดผ่อนชำระ (เดือน)</p>
+                        <input type="number" id="loan-n" value="360" oninput="masterSync()" class="input-pro italic !p-4 !text-lg">
+                    </div>
+                    <div class="bg-pink-600/10 p-6 rounded-[2.5rem] border border-pink-500/20 mt-4 text-center">
+                        <p class="text-[10px] text-pink-400 uppercase italic">ยอดผ่อนชำระต่อเดือน</p>
+                        <p id="loan-res" class="text-4xl font-black text-white italic tracking-tighter">฿0</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Zero-Latency Sync Status -->
+        <div class="mt-16 text-center opacity-30 px-10 italic">
+            <p class="text-[8px] font-bold uppercase tracking-[0.2em] leading-relaxed mb-6 text-slate-500 font-bold">
+                Institutional Core 2569: ระบบประมวลผล MacroEconomics แบบ Real-time ภายในอุปกรณ์ 100% ตอบสนองทันทีตามสถานการณ์ตลาด
+            </p>
+            <p class="text-[11px] font-black uppercase tracking-[0.6em] text-blue-500">DigitalDuo Thailand • Precision v106</p>
+        </div>
+    </div>
+
+    <script>
+        // MASTER DYNAMIC LOGIC ENGINE (v106)
+        function updateExpertAnalysis() {
+            const usd = parseFloat(document.getElementById('inp-usd').value) || 0;
+            const eur = parseFloat(document.getElementById('inp-eur').value) || 0;
+            const jpy = parseFloat(document.getElementById('inp-jpy').value) || 0;
+            const cny = parseFloat(document.getElementById('inp-cny').value) || 0;
+            const gold = parseFloat(document.getElementById('inp-gold').value) || 0;
+
+            let dText = ""; 
+            let tText = "";
+
+            // --- DIJI STRATEGIC LOGIC (USD/JPY PURCHASING POWER) ---
+            if (usd > 35.5 && jpy < 22) {
+                dText = `วิเคราะห์กลยุทธ์รับมือบาทอ่อนคู่ขนานครับ แม้ดอลลาร์ (${usd}) จะมีราคาสูง แต่เยนที่ระดับ ${jpy} บาท ยังเป็น "หน้าต่างโอกาส" สำคัญ แนะนำให้โยกฐานการสั่งซื้อเครื่องจักรจากญี่ปุ่นทดแทนสหรัฐฯ ทันทีเพื่อรักษา Margin ครับ`;
+            } else if (usd < 32.5 && jpy < 22) {
+                dText = `สภาวะ "Super Import Advantage" ครับ ทั้งดอลลาร์และเยนอ่อนค่าพร้อมกัน นี่คือช่วงเวลาที่ดีที่สุดในรอบปีสำหรับการชำระหนี้ต่างประเทศและเร่งลงทุนในเทคโนโลยีระดับสูงเพื่ออัปเกรดธุรกิจครับ`;
+            } else if (usd > 34.5) {
+                dText = `เงินบาทเริ่มส่งสัญญาณอ่อนค่าที่ ${usd} บาท แนะนำให้เน้นการรับรู้รายได้จากภาคการส่งออกและเร่งปิดดีลบริการต่างประเทศครับ หากมีธุรกรรมฝั่งยุโรป (${eur} ฿) ควรพิจารณาทำประกันความเสี่ยงทันทีครับ`;
+            } else if (usd < 33.5) {
+                dText = `เงินบาทแข็งค่าถึงระดับ ${usd} ฿/USD ถือเป็นสัญญาณบวกในการสะสมดุลเงินตราต่างประเทศครับ แนะนำเข้าซื้อดอลลาร์หรือลงทุนในสินทรัพย์สหรัฐฯ เพื่อรอจังหวะการกลับตัวของค่าเงินในไตรมาสหน้าครับ`;
+            } else {
+                dText = `อัตราแลกเปลี่ยน ${usd} บาท อยู่ในโซนสมดุลครับ แนะนำให้บริหารจัดการสภาพคล่องตามรอบธุรกิจปกติ โดยให้ความสำคัญกับการเพิ่มประสิทธิภาพการดำเนินงานภายในมากกว่าเก็งกำไรค่าเงินครับ`;
+            }
+
+            // --- TUBE STRATEGIC LOGIC (GOLD/CNY WEALTH & COST) ---
+            if (gold > 4800 && cny > 5.1) {
+                tText = `สภาวะต้นทุนพุ่งสูงแบบ Double-Shock ค่ะ ทั้งราคาทองคำสถิติใหม่ (${gold} $) และต้นทุนนำเข้าจากจีน (${cny} ฿) แนะนำให้ระงับการสต็อกสินค้าเพิ่ม และเริ่มพิจารณาขายทำกำไรทองคำบางส่วนเพื่อเตรียมสภาพคล่องค่ะ`;
+            } else if (gold < 4100 && cny < 4.7) {
+                tText = `จังหวะทองของการสร้างความมั่งคั่ง (Wealth Building) ค่ะ ราคาทองที่ ${gold} $ เป็นแนวรับสำคัญ ผนวกกับต้นทุนนำเข้าจากจีนที่ถูกลง แนะนำให้เร่งปิดออเดอร์วัตถุดิบและทยอยสะสมทองคำแท่งเข้าพอร์ตค่ะ`;
+            } else if (gold >= 4650) {
+                tText = `ราคาทองคำที่ ${gold} $ เริ่มเข้าสู่โซนราคาแพงเกินจริงในระยะสั้นค่ะ ไม่แนะนำให้เข้าสะสมเพิ่มในช่วงนี้ ควรแบ่งเงินส่วนเกินไปพักไว้ในสินทรัพย์ที่มีสภาพคล่องสูงเพื่อรอจังหวะตลาดปรับฐานใหม่นะคะ`;
+            } else if (gold < 4300) {
+                tText = `ทองคำมีการปรับฐานสู่ระดับ ${gold} $ ถือเป็นจังหวะสะสมที่คุ้มค่า (Value Buy) ค่ะ ขณะที่อัตราแลกเปลี่ยนหยวน (${cny} ฿) ยังเอื้อต่อการสร้างส่วนต่างกำไรจากการนำเข้าสินค้าจีนมาจัดจำหน่ายค่ะ`;
+            } else {
+                tText = `ตลาดทองคำที่ ${gold} $ และหยวนที่ ${cny} ฿ อยู่ในสภาวะปกติค่ะ แนะนำให้รักษาวินัยการออมรายเดือนอย่างสม่ำเสมอ เพื่อเป้าหมายความมั่นคงทางการเงินในระยะยาวมากกว่าการเก็งกำไรระยะสั้นนะคะ`;
+            }
+
+            document.getElementById('verdict-diji').innerText = dText;
+            document.getElementById('verdict-tube').innerText = tText;
+        }
+
+        // CALCULATION CORE (v106)
+        function execMasterCalcs() {
+            const usdVal = parseFloat(document.getElementById('inp-usd').value) || 0;
+            const goldVal = parseFloat(document.getElementById('inp-gold').value) || 0;
+            
+            // Gold
+            const thaiGold = (goldVal * usdVal * 15.244 * 0.965) / 31.1035;
+            document.getElementById('res-gold-display').innerText = `฿${Math.round(thaiGold).toLocaleString()}`;
+
+            // Tax
+            const inc = parseFloat(document.getElementById('tax-inc').value) || 0;
+            const ded = parseFloat(document.getElementById('tax-ded').value) || 0;
+            const net = Math.max(0, inc - ded);
+            let tax = 0;
+            const brackets = [{l:150000, r:0}, {l:150000, r:0.05}, {l:200000, r:0.1}, {l:250000, r:0.15}, {l:250000, r:0.2}, {l:1000000, r:0.25}, {l:3000000, r:0.3}, {l:Infinity, r:0.35}];
+            let remaining = net;
+            for(let b of brackets) { if(remaining <= 0) break; let amt = Math.min(remaining, b.l); tax += amt * b.r; remaining -= amt; }
+            document.getElementById('tax-res').innerText = `฿${Math.round(tax).toLocaleString()}`;
+
+            // ROI
+            const price = parseFloat(document.getElementById('roi-price').value) || 0;
+            const income = parseFloat(document.getElementById('roi-income').value) || 0;
+            document.getElementById('roi-res').innerText = (income > 0) ? Math.ceil(price / income).toLocaleString() : "0";
+
+            // Wealth (Months Based Annuity Due)
+            const pmt = parseFloat(document.getElementById('wealth-pmt').value) || 0;
+            const rate = (parseFloat(document.getElementById('wealth-rate').value) || 0) / 100 / 12;
+            const n = parseFloat(document.getElementById('wealth-n').value) || 0;
+            let fv = (rate === 0) ? pmt * n : pmt * ((Math.pow(1 + rate, n) - 1) / rate) * (1 + rate);
+            document.getElementById('wealth-res').innerText = `฿${Math.round(fv).toLocaleString()}`;
+
+            // Loan
+            const lp = parseFloat(document.getElementById('loan-p').value) || 0;
+            const lr = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100 / 12;
+            const ln = parseFloat(document.getElementById('loan-n').value) || 1;
+            let m = (ln === 0) ? 0 : (lr === 0) ? lp / ln : (lp * lr * Math.pow(1 + lr, ln)) / (Math.pow(1 + lr, ln) - 1);
+            document.getElementById('loan-res').innerText = `฿${Math.round(m).toLocaleString()}`;
+        }
+
+        window.handleTabSwitch = function(id) {
+            ['Gold', 'Tax', 'ROI', 'Wealth', 'Loan'].forEach(t => {
+                document.getElementById('tab-'+t).classList.add('hidden');
+                document.getElementById('btn-'+t).classList.remove('active');
+            });
+            const targetEl = document.getElementById('tab-'+id);
+            const targetBtn = document.getElementById('btn-'+id);
+            if(targetEl) targetEl.classList.remove('hidden');
+            if(targetBtn) targetBtn.classList.add('active');
+        };
+
+        window.masterSync = function() { 
+            execMasterCalcs(); 
+            updateExpertAnalysis(); 
+        };
+        
+        window.onload = masterSync;
+    </script>
+</body>
+</html>
+
